@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | Vertex Nova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+    <main class="login-shell">
+        <section class="login-brand">
+            <div class="login-brand-inner">
+                <div class="brand login-brand-lockup">
+                    <div class="brand-mark">VN</div>
+                    <div><strong>Vertex Nova</strong><span>IMMIGRATION OPS</span></div>
+                </div>
+                <div class="login-copy">
+                    <p class="eyebrow">H-1B OPERATIONS</p>
+                    <h1>One workspace for every immigration workflow.</h1>
+                    <p>Coordinate case reviews, document checks, wage comparisons, and HR follow-up from a single operational view.</p>
+                </div>
+                <div class="login-proof">
+                    <span><b>24</b> active cases</span>
+                    <span><b>92%</b> review completion</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <form class="login-form" method="POST" action="/login">
+                <div class="login-mobile-brand">
+                    <div class="brand-mark">VN</div>
+                    <strong>Vertex Nova</strong>
+                </div>
+                <p class="eyebrow">SECURE ACCESS</p>
+                <h2>Welcome back</h2>
+                <p class="login-subtitle">Sign in to your HR operations workspace.</p>
+
+                {% if error %}
+                <div class="login-error" role="alert">{{ error }}</div>
+                {% endif %}
+
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" autocomplete="username" required autofocus placeholder="Enter username">
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+
+                <button class="primary-button login-submit" type="submit">Sign in</button>
+
+                <p class="login-demo">Demo credentials: <b>admin</b> / <b>admin</b></p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -2,13 +2,17 @@
 import os
 import re
 from datetime import datetime
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, redirect, url_for, session
 from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "local-demo-secret-change-me")
+
+DEMO_USERNAME = os.getenv("DEMO_USERNAME", "admin")
+DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "admin")
 
 API_KEY = os.getenv("OPENAI_API_KEY", "")
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
@@ -50,7 +54,33 @@ def ai_answer(prompt):
 
 @app.route("/")
 def home():
+    if not session.get("authenticated"):
+        return redirect(url_for("login"))
     return render_template("index.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if session.get("authenticated"):
+        return redirect(url_for("home"))
+
+    error = None
+    if request.method == "POST":
+        username = str(request.form.get("username", "")).strip()
+        password = str(request.form.get("password", ""))
+        if username == DEMO_USERNAME and password == DEMO_PASSWORD:
+            session["authenticated"] = True
+            session["username"] = username
+            return redirect(url_for("home"))
+        error = "Invalid username or password."
+
+    return render_template("login.html", error=error)
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
 
 
 @app.route("/check", methods=["POST"])
