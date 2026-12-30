@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vertex Nova | Immigration Operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">VN</div><div><strong>Vertex Nova</strong><span>IMMIGRATION OPS</span></div></div>
+        <nav aria-label="Primary navigation">
+            <button class="nav-item active" data-view="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+            <button class="nav-item" data-view="cases"><i data-lucide="briefcase-business"></i><span>Cases</span><span class="nav-count">8</span></button>
+            <button class="nav-item" data-view="documents"><i data-lucide="files"></i><span>Documents</span></button>
+            <button class="nav-item" data-view="wages"><i data-lucide="badge-dollar-sign"></i><span>Wage review</span></button>
+            <button class="nav-item" data-view="assistant"><i data-lucide="sparkles"></i><span>AI assistant</span></button>
+        </nav>
+        <div class="sidebar-bottom"><button class="nav-item"><i data-lucide="settings"></i><span>Settings</span></button><div class="account"><div class="avatar">AM</div><div><strong>Alex Morgan</strong><span>HR Administrator</span></div><i data-lucide="chevrons-up-down"></i></div></div>
+    </aside>
+
+    <main>
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+            <div class="search"><i data-lucide="search"></i><input aria-label="Search" placeholder="Search cases, employees, documents"></div>
+            <div class="top-actions"><button class="icon-button" aria-label="Notifications"><i data-lucide="bell"></i><span class="notification-dot"></span></button><button class="primary-button" id="newCaseButton"><i data-lucide="plus"></i>New case</button></div>
+        </header>
+
+        <div class="content">
+            <section class="view active" id="overview-view">
+                <div class="page-heading"><div><p class="eyebrow">OPERATIONS</p><h1>Good morning, Alex</h1></div><div class="date-control"><i data-lucide="calendar-days"></i><span>Dec 30, 2026</span></div></div>
+                <div class="metric-grid">
+                    <article class="metric-card"><div class="metric-icon blue"><i data-lucide="folder-kanban"></i></div><div><span>Active cases</span><strong>24</strong><small><b class="positive">+3</b> this month</small></div></article>
+                    <article class="metric-card"><div class="metric-icon amber"><i data-lucide="clock-3"></i></div><div><span>Need review</span><strong>8</strong><small><b class="warning-text">4</b> due this week</small></div></article>
+                    <article class="metric-card"><div class="metric-icon green"><i data-lucide="circle-check-big"></i></div><div><span>Approved</span><strong>16</strong><small><b class="positive">92%</b> completion rate</small></div></article>
+                    <article class="metric-card"><div class="metric-icon coral"><i data-lucide="triangle-alert"></i></div><div><span>Exceptions</span><strong>3</strong><small>Requires attention</small></div></article>
+                </div>
+                <div class="dashboard-grid">
+                    <article class="panel"><div class="panel-header"><div><p class="panel-kicker">PRIORITY QUEUE</p><h2>Cases requiring review</h2></div><button class="text-button" data-view-link="cases">View all <i data-lucide="arrow-right"></i></button></div>
+                        <div class="case-table"><div class="table-head"><span>Employee</span><span>Case</span><span>Stage</span><span>Due</span></div>
+                            <button class="case-row"><span class="employee"><span class="person-avatar coral-bg">PS</span><span><strong>Priya Sharma</strong><small>Software Engineer</small></span></span><span><strong>H-1B Extension</strong><small>H1B-2026-1842</small></span><span><b class="status amber-status">Wage review</b></span><span class="due urgent">Jan 4</span></button>
+                            <button class="case-row"><span class="employee"><span class="person-avatar blue-bg">MC</span><span><strong>Marcus Chen</strong><small>Data Analyst</small></span></span><span><strong>Initial petition</strong><small>H1B-2026-1848</small></span><span><b class="status blue-status">Document check</b></span><span class="due">Jan 6</span></button>
+                            <button class="case-row"><span class="employee"><span class="person-avatar green-bg">ER</span><span><strong>Elena Rodriguez</strong><small>Project Manager</small></span></span><span><strong>H-1B Amendment</strong><small>H1B-2026-1839</small></span><span><b class="status red-status">Exception</b></span><span class="due urgent">Today</span></button>
+                        </div>
+                    </article>
+                    <article class="panel"><div class="panel-header"><div><p class="panel-kicker">LATEST ACTIVITY</p><h2>Recent updates</h2></div></div><div class="activity-list"><div class="activity"><span class="activity-dot green-dot"></span><div><strong>Document approved</strong><p>Offer letter for Priya Sharma</p><small>12 minutes ago</small></div></div><div class="activity"><span class="activity-dot blue-dot"></span><div><strong>Wage check completed</strong><p>Case H1B-2026-1842</p><small>48 minutes ago</small></div></div><div class="activity"><span class="activity-dot amber-dot"></span><div><strong>Review requested</strong><p>Marcus Chen submitted documents</p><small>2 hours ago</small></div></div></div></article>
+                </div>
+            </section>
+
+            <section class="view" id="wages-view"><div class="page-heading"><div><p class="eyebrow">DOCUMENT REVIEW</p><h1>Wage consistency</h1></div></div><div class="work-grid"><article class="panel"><div class="panel-header"><div><p class="panel-kicker">COMPARISON</p><h2>Annual wage check</h2></div></div><form id="wageForm"><label for="lca">LCA annual wage</label><div class="currency-input"><span>$</span><input id="lca" type="number" min="0.01" step="0.01" placeholder="80000"></div><label for="offer">Offer letter annual wage</label><div class="currency-input"><span>$</span><input id="offer" type="number" min="0.01" step="0.01" placeholder="82000"></div><button class="primary-button full" id="checkButton" type="submit">Run comparison</button></form><div id="wageResult" class="result-box" role="status"></div></article><article class="panel review-guidance"><p class="panel-kicker">HR GUIDANCE</p><h2>Before approving</h2><ol><li><b>Confirm source documents</b><span>Use the original LCA and signed offer letter.</span></li><li><b>Verify employment terms</b><span>Check worksite, wage basis, job title, and dates.</span></li><li><b>Escalate discrepancies</b><span>Route unresolved differences to qualified HR or legal staff.</span></li></ol><div class="notice"><i data-lucide="shield-alert"></i><p>This tool supports review workflows and does not establish legal compliance.</p></div></article></div></section>
+
+            <section class="view" id="documents-view"><div class="page-heading"><div><p class="eyebrow">DOCUMENT MANAGEMENT</p><h1>Document center</h1></div><button class="primary-button"><i data-lucide="upload"></i>Upload document</button></div><article class="panel"><div class="panel-header"><div><p class="panel-kicker">CASE FILES</p><h2>Recent documents</h2></div></div><div class="document-row"><span class="file-icon pdf">PDF</span><div><strong>LCA Determination.pdf</strong><small>Priya Sharma · 24 Dec 2026</small></div><b class="status green-status">Approved</b><button class="icon-button"><i data-lucide="ellipsis"></i></button></div><div class="document-row"><span class="file-icon doc">DOC</span><div><strong>Offer Letter.docx</strong><small>Marcus Chen · 22 Dec 2026</small></div><b class="status amber-status">Needs review</b><button class="icon-button"><i data-lucide="ellipsis"></i></button></div></article></section>
+
+            <section class="view" id="cases-view"><div class="page-heading"><div><p class="eyebrow">CASE MANAGEMENT</p><h1>All cases</h1></div><button class="primary-button" id="newCaseButtonSecondary"><i data-lucide="plus"></i>New case</button></div><article class="panel"><div class="empty-toolbar"><div class="search small"><i data-lucide="search"></i><input placeholder="Search cases"></div><button class="secondary-button"><i data-lucide="sliders-horizontal"></i>Filters</button></div><div class="case-table expanded"><div class="table-head"><span>Employee</span><span>Case</span><span>Stage</span><span>Due</span></div><button class="case-row"><span class="employee"><span class="person-avatar coral-bg">PS</span><span><strong>Priya Sharma</strong><small>Software Engineer</small></span></span><span><strong>H-1B Extension</strong><small>H1B-2026-1842</small></span><span><b class="status amber-status">Wage review</b></span><span>Jan 4</span></button><button class="case-row"><span class="employee"><span class="person-avatar blue-bg">MC</span><span><strong>Marcus Chen</strong><small>Data Analyst</small></span></span><span><strong>Initial petition</strong><small>H1B-2026-1848</small></span><span><b class="status blue-status">Document check</b></span><span>Jan 6</span></button></div></article></section>
+
+            <section class="view" id="assistant-view"><div class="page-heading"><div><p class="eyebrow">AI WORKSPACE</p><h1>HR assistant</h1></div></div><article class="panel assistant-panel"><div class="chat-header"><div class="assistant-avatar"><i data-lucide="sparkles"></i></div><div><strong>Vertex Assistant</strong><span><i></i> Ready</span></div></div><div id="chatMessages" class="chat-messages"><div class="message assistant-message">I can help with general HR workflow questions, document comparison, and case checklists. What would you like to review?</div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask a general HR workflow question" autocomplete="off"><button class="icon-button send" type="submit" aria-label="Send"><i data-lucide="send"></i></button></form></article></section>
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="caseModal" aria-hidden="true"><article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><div><p class="panel-kicker">CASE MANAGEMENT</p><h2 id="modalTitle">Create new case</h2></div><button class="icon-button" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div><form id="caseForm"><label>Employee name<input required placeholder="Full name"></label><label>Case type<select><option>Initial petition</option><option>H-1B extension</option><option>H-1B amendment</option></select></label><label>Review deadline<input type="date"></label><div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Create case</button></div></form></article></div>
+
+    <script>
+    if (window.lucide) lucide.createIcons();
+    function showView(viewName) { document.querySelectorAll(".view").forEach(view => view.classList.remove("active")); document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active")); const view = document.getElementById(viewName + "-view"); if (view) view.classList.add("active"); const item = document.querySelector(`.nav-item[data-view="${viewName}"]`); if (item) item.classList.add("active"); }
+    document.querySelectorAll(".nav-item[data-view]").forEach(item => item.addEventListener("click", () => showView(item.dataset.view)));
+    document.querySelectorAll("[data-view-link]").forEach(item => item.addEventListener("click", () => showView(item.dataset.viewLink)));
+    document.getElementById("wageForm").addEventListener("submit", async event => { event.preventDefault(); const lca = document.getElementById("lca").value; const offer = document.getElementById("offer").value; const result = document.getElementById("wageResult"); const button = document.getElementById("checkButton"); if (!lca || !offer || Number(lca) <= 0 || Number(offer) <= 0) { result.className = "result-box warning"; result.textContent = "Enter two valid positive wage amounts."; return; } button.disabled = true; button.textContent = "Running comparison..."; try { const response = await fetch("/check", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({lca_wage:lca, offer_wage:offer})}); const data = await response.json(); if (!response.ok) throw new Error(data.error || "Unable to check wages."); result.className = "result-box " + (data.status === "MATCH" ? "success" : "warning"); result.innerHTML = `<strong>${data.status}</strong><p>${data.message}</p>`; } catch (error) { result.className = "result-box warning"; result.textContent = error.message; } finally { button.disabled = false; button.textContent = "Run comparison"; } });
+    document.getElementById("chatForm").addEventListener("submit", async event => { event.preventDefault(); const input = document.getElementById("chatInput"); const messages = document.getElementById("chatMessages"); const question = input.value.trim(); if (!question) return; messages.insertAdjacentHTML("beforeend", `<div class="message user-message"></div>`); messages.lastElementChild.textContent = question; input.value = ""; const pending = document.createElement("div"); pending.className = "message assistant-message"; pending.textContent = "Working on it..."; messages.appendChild(pending); try { const response = await fetch("/ai/chat", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question})}); const data = await response.json(); pending.textContent = data.answer || data.error || "Unable to answer this request."; } catch (error) { pending.textContent = "Unable to connect to the AI service."; } messages.scrollTop = messages.scrollHeight; });
+    const modal = document.getElementById("caseModal"); function openModal() { modal.className = "modal-backdrop open"; modal.setAttribute("aria-hidden", "false"); } document.getElementById("newCaseButton").addEventListener("click", openModal); document.getElementById("newCaseButtonSecondary").addEventListener("click", openModal); ["closeModal","cancelModal"].forEach(id => document.getElementById(id).addEventListener("click", () => { modal.className = "modal-backdrop"; modal.setAttribute("aria-hidden", "true"); })); document.getElementById("caseForm").addEventListener("submit", event => { event.preventDefault(); modal.className = "modal-backdrop"; modal.setAttribute("aria-hidden", "true"); });
+    document.getElementById("mobileMenu").addEventListener("click", () => document.querySelector(".sidebar").classList.toggle("open"));
+    </script>
+</body>
+</html>
